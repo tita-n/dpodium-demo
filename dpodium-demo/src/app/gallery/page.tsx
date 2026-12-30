@@ -58,7 +58,7 @@ export default function GalleryPage() {
               {gallery.map((item, i) => (
                 <div
                   key={item.label}
-                  className={\`${tileSpan(i)} dash-brass rounded-sm flex items-center justify-center p-5 sm:p-6 transition-colors hover:bg-ink-2\`}
+                  className={`${tileSpan(i)} dash-brass rounded-sm flex items-center justify-center p-5 sm:p-6 transition-colors hover:bg-ink-2`}
                   aria-label={item.caption}
                 >
                   <p className="text-sm text-muted-2 leading-relaxed select-none text-center sm:text-left">
