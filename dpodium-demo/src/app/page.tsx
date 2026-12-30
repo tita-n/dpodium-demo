@@ -136,7 +136,7 @@ export default function HomePage() {
 
               {/* RIGHT — programme card (tall narrow, no gradient, no second logo) */}
               <aside className="hidden lg:block lg:col-span-5" aria-label="Venue details">
-                <div className="programme-card relative h-full min-h-[340px] rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+                <div className="programme-card relative h-full rounded-sm p-7 sm:p-8 flex flex-col">
                   {/* address — start with the address, no label above */}
                   <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
                     31b Aromire Ave, Ikeja<br />
@@ -204,8 +204,8 @@ export default function HomePage() {
               A large multi-purpose hall plus kitchenette, changing rooms, VIP lounges, a food court, a dessert studio and a basketball court. Here are a few of the spaces you can book.
             </p>
 
-            {/* editorial list */}
-            <dl className="mt-10 grid gap-0 divide-y divide-ink-line lg:grid-cols-2">
+            {/* editorial list — no hairline marks, no divide-y */}
+            <dl className="mt-10 grid gap-0 lg:grid-cols-2">
               {[
                 {
                   name: "Main Event Hall",
@@ -242,13 +242,8 @@ export default function HomePage() {
                     i < 4 ? "" : "lg:col-span-2"
                   }`}
                 >
-                  {/* hover turns the hairline brass */}
-                  <hr
-                    className="mb-0 mt-0 w-0.5 flex-shrink-0 self-stretch bg-muted-2 transition-colors group-hover:bg-brass"
-                    aria-hidden="true"
-                  />
                   <div className="flex flex-col gap-1 pt-1">
-                    <dt className="font-display text-xl font-semibold text-bone leading-tight">
+                    <dt className="font-display text-xl text-bone leading-tight">
                       {row.name}
                     </dt>
                     <dd className="text-base text-muted leading-relaxed max-w-prose">
