@@ -8,7 +8,7 @@ const PHONE_CLEAN = "2348064976977";
 
 const navLinks = [
   { label: "Halls and spaces", href: "/halls" },
-  { label: "Why D&apos;Podium", href: "/why" },
+  { label: "Why D'Podium", href: "/why" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
@@ -89,11 +89,11 @@ export default function Navbar() {
               Plan your event
             </Link>
             <a
-              href="https://wa.me/" + PHONE_CLEAN + "?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre."
+              href={`https://wa.me/${PHONE_CLEAN}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre.`}
               className="inline-flex items-center justify-center rounded-sm border-2 border-brass-line px-3.5 py-1.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Call or WhatsApp " + PHONE
+              aria-label={`Call or WhatsApp ${PHONE}`}
             >
               <svg viewBox="0 0 24 24" className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" fill="currentColor">
                 <path d="M17.472 14.382c-.297-.17-.65-.171-.95-.022l-2.124.848-1.567-.557-1.085 1.085 1.567 1.567 1.085-1.085 2.124.848c.297.17.65.171.95.022l2.124-.848 1.567.557-1.085-1.085-1.567-1.567-1.085 1.085zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
@@ -148,7 +148,7 @@ export default function Navbar() {
                 Plan your event
               </Link>
               <a
-                href="https://wa.me/" + PHONE_CLEAN + "?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre."
+                href={`https://wa.me/${PHONE_CLEAN}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre.`}
                 className="flex-1 inline-flex items-center justify-center rounded-sm border-2 border-brass-line px-5 py-3 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink"
                 target="_blank"
                 rel="noopener noreferrer"
