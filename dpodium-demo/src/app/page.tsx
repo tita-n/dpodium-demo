@@ -189,7 +189,7 @@ export default function HomePage() {
                     {/* top: small label */}
                     <div>
                       <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-bright/70">
-                        D&Podium<br />International Event Centre
+                        D&apos;Podium<br />International Event Centre
                       </p>
                       <p className="mt-1 text-[10px] uppercase tracking-widest text-muted-dim">
                         Event venue · Ikeja, Lagos
