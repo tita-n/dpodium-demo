@@ -79,7 +79,7 @@ export default function ContactPage() {
     ].join("\n");
 
     const encoded = encodeURIComponent(body);
-    const url = \`https://wa.me/${PHONE_CLEAN}?text=${encoded}\`;
+    const url = `https://wa.me/${PHONE_CLEAN}?text=${encoded}`;
 
     update({
       status: "sent",
@@ -178,7 +178,7 @@ export default function ContactPage() {
                         id="eventType"
                         value={form.eventType}
                         onChange={set("eventType")}
-                        className={\`${FIELD} appearance-none\`}
+                        className={`${FIELD} appearance-none`}
                       >
                         <option value="">Select one…</option>
                         {EVENT_TYPES.map((t) => (
@@ -237,7 +237,7 @@ export default function ContactPage() {
                         value={form.message}
                         onChange={set("message")}
                         placeholder="Anything you'd like D&apos;Podium to know — layout, catering, timing…"
-                        className={\`${FIELD} resize-y\`}
+                        className={`${FIELD} resize-y`}
                       />
                     </div>
 
@@ -330,7 +330,7 @@ export default function ContactPage() {
                   </p>
                   <div className="mt-5 space-y-3">
                     <a
-                      href={\`tel:${PHONE_CLEAN}\`}
+                      href={`tel:${PHONE_CLEAN}`}
                       className="inline-flex items-center justify-center gap-3 rounded-sm border-2 border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -339,7 +339,7 @@ export default function ContactPage() {
                       {PHONE}
                     </a>
                     <a
-                      href={\`https://wa.me/${PHONE_CLEAN}`}
+                      href={`https://wa.me/${PHONE_CLEAN}`}
                       className="inline-flex items-center justify-center gap-3 rounded-sm border border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -384,9 +384,9 @@ export default function ContactPage() {
                   <p className="mt-3 text-xs text-muted text-center">
                     Map: 31b Aromire Ave, Ikeja, Lagos.{" "}
                     <a
-                      href={\`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         "D'Podium International Event Centre, Ikeja"
-                      )}\`}
+                      )}`}
                       className="underline focus:outline-2 focus:outline-brass"
                       target="_blank"
                       rel="noopener noreferrer"
