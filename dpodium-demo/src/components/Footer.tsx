@@ -101,7 +101,7 @@ export default function Footer() {
             <p className="text-xs uppercase tracking-[0.2em] text-brass">
               This site
             </p>
-            <nav className="mt-3 space-y-2 text-sm text-muted">
+            <nav className="mt-3 flex flex-col gap-3 text-sm text-muted">
               {[
                 { label: "Home", href: "/" },
                 { label: "Halls and spaces", href: "/halls" },
@@ -112,7 +112,7 @@ export default function Footer() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="transition-colors hover:text-bone hover:underline hover:underline-offset-4 hover:decoration-brass"
+                  className="block transition-colors hover:text-bone hover:underline hover:underline-offset-4 hover:decoration-brass"
                 >
                   {link.label}
                 </Link>
