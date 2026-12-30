@@ -51,6 +51,9 @@ function StarRating({ rating }: { rating: number }) {
 const SECTION_LG = "py-12 sm:py-16 lg:py-24";
 const MAX = "max-w-[1120px]";
 
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
 export default function HomePage() {
   return (
     <>
@@ -82,7 +85,7 @@ export default function HomePage() {
                 <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-[-0.015] text-bone">
                   D&apos;<span className="text-brass">Podium</span>
                   <br />
-                  <span className="text-bone-soft">
+                  <span className="font-display text-bone-soft">
                     International Event Centre
                   </span>
                 </h1>
@@ -134,39 +137,29 @@ export default function HomePage() {
               {/* RIGHT — programme card (tall narrow, no gradient, no second logo) */}
               <aside className="hidden lg:block lg:col-span-5" aria-label="Venue details">
                 <div className="programme-card relative h-full min-h-[340px] rounded-sm p-7 sm:p-8 flex flex-col justify-between">
-                  {/* top label */}
-                  <p className="text-xs uppercase tracking-[0.2em] text-muted">
-                    Programme
+                  {/* address — start with the address, no label above */}
+                  <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
+                    31b Aromire Ave, Ikeja<br />
+                    101233, Lagos, Nigeria
+                  </address>
+
+                  {/* thin brass rule */}
+                  <div className="rule-brass my-5 w-full" aria-hidden="true" />
+
+                  {/* opening hours */}
+                  <p className="text-sm text-bone">
+                    Open 24 hours
                   </p>
 
-                  {/* three separate lines with thin brass rules between */}
-                  <div className="flex flex-col gap-0">
-                    <div className="flex items-start justify-between gap-4">
-                      <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
-                        31b Aromire Ave, Ikeja<br />
-                        101233, Lagos, Nigeria
-                      </address>
-                    </div>
-                    <div className="rule-brass my-5 w-full" aria-hidden="true" />
-                    <div className="flex items-start justify-between gap-4">
-                      <p className="text-sm text-bone">
-                        Open 24 hours
-                      </p>
-                    </div>
-                    <div className="rule-brass my-5 w-full" aria-hidden="true" />
-                    <div className="flex items-start justify-between gap-4">
-                      <p className="text-sm text-bone">
-                        <span className="font-medium">{RATING}</span>
-                        <span className="text-muted ml-1">/ 5</span>
-                        <span className="text-muted ml-2">·</span>
-                        <span className="text-muted">{REVIEW_COUNT.toLocaleString()} reviews</span>
-                      </p>
-                    </div>
-                  </div>
+                  {/* thin brass rule */}
+                  <div className="rule-brass my-5 w-full" aria-hidden="true" />
 
-                  {/* bottom: small mark */}
-                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-2 leading-relaxed">
-                    D&apos;Podium International Event Centre
+                  {/* rating — plain line, no extra mark */}
+                  <p className="text-sm text-bone">
+                    <span className="font-medium">{RATING}</span>
+                    <span className="text-muted ml-1">/ 5</span>
+                    <span className="text-muted ml-2">·</span>
+                    <span className="text-muted">{REVIEW_COUNT.toLocaleString()} reviews</span>
                   </p>
                 </div>
               </aside>
@@ -174,8 +167,7 @@ export default function HomePage() {
 
             {/* Mobile programme strip — single bordered strip under the buttons */}
             <div className="mt-10 lg:hidden" aria-label="Venue details">
-              <div className="programme-card rounded-sm p-5 sm:p-6 flex flex-col gap-3">
-                <p className="text-xs uppercase tracking-[0.2em] text-muted">Programme</p>
+              <div className="programme-card rounded-sm p-5 sm:p-6 flex flex-col">
                 <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
                   31b Aromire Ave, Ikeja<br />
                   101233, Lagos, Nigeria
@@ -190,10 +182,6 @@ export default function HomePage() {
                   <span className="text-muted ml-1">/ 5</span>
                   <span className="text-muted ml-2">·</span>
                   <span className="text-muted">{REVIEW_COUNT.toLocaleString()} reviews</span>
-                </p>
-                <div className="rule-brass w-full" aria-hidden="true" />
-                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-2 leading-relaxed text-right">
-                  D&apos;Podium International Event Centre
                 </p>
               </div>
             </div>
@@ -250,7 +238,9 @@ export default function HomePage() {
               ].map((row, i) => (
                 <div
                   key={row.name}
-                  className={`group relative flex gap-6 py-6 first:pt-0 last:pb-0 ${i < 4 ? "lg:col-span-1" : "lg:col-span-2"}`}
+                  className={`group relative flex gap-6 py-6 first:pt-0 last:pb-0 lg:col-span-1 ${
+                    i < 4 ? "" : "lg:col-span-2"
+                  }`}
                 >
                   {/* hover turns the hairline brass */}
                   <hr
@@ -325,8 +315,7 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-           GALLERY STRIP — scrapbook grid: one wide tile, two small, dashed brass placeholders.
-           Label under each tile in small sentence case, no chip inside.
+           GALLERY STRIP — four equal 4:3 tiles, one row desktop, 2x2 mobile, caption under each tile.
            ============================================================ */}
         <section
           className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
@@ -340,47 +329,29 @@ export default function HomePage() {
               This demo shows where your real photos will go. Each placeholder is labelled so you can drop in your own images before going live.
             </p>
 
-            <div className="mt-10 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-              {/* wide tile */}
-              <div className="col-span-1 sm:col-span-2 lg:col-span-2 aspect-[4/3] dash-brass rounded-sm flex items-center justify-center p-6">
-                <p className="text-sm text-muted-2 leading-relaxed text-center select-none">
-                  Photo: main hall (add your photo)
-                </p>
-              </div>
-
-              {/* small tile */}
-              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
-                <p className="text-sm text-muted-2 leading-relaxed select-none">
-                  Photo: VIP lounge (add your photo)
-                </p>
-              </div>
-
-              {/* small tile */}
-              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
-                <p className="text-sm text-muted-2 leading-relaxed select-none">
-                  Photo: kitchenette (add your photo)
-                </p>
-              </div>
-
-              {/* small tile */}
-              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
-                <p className="text-sm text-muted-2 leading-relaxed select-none">
-                  Photo: basketball court (add your photo)
-                </p>
-              </div>
-            </div>
-
-            {/* labels under each tile — small sentence case, no chip */}
-            <div className="mt-4 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-4 sm:gap-5 grid-cols-2 lg:grid-cols-4">
               {[
-                "Main hall",
-                "VIP lounge",
-                "Kitchenette",
-                "Basketball court",
-              ].map((label) => (
-                <p key={label} className="text-sm text-muted">
-                  {label}
-                </p>
+                { caption: "Photo: main hall (add your photo)", label: "Main hall" },
+                { caption: "Photo: VIP lounge (add your photo)", label: "VIP lounge" },
+                { caption: "Photo: kitchenette (add your photo)", label: "Kitchenette" },
+                { caption: "Photo: basketball court (add your photo)", label: "Basketball court" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="group flex flex-col"
+                >
+                  <div
+                    className="aspect-[4/3] dash-brass rounded-sm flex items-center justify-center p-5 sm:p-6 transition-colors hover:bg-ink-2"
+                    aria-label={item.caption}
+                  >
+                    <p className="text-sm text-muted-2 leading-relaxed select-none text-center">
+                      {item.caption}
+                    </p>
+                  </div>
+                  <p className="mt-2 text-sm text-muted">
+                    {item.label}
+                  </p>
+                </div>
               ))}
             </div>
 
