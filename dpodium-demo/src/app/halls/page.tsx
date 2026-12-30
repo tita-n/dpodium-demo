@@ -52,20 +52,15 @@ export default function HallsPage() {
           </div>
         </section>
 
-        {/* Editorial list */}
+        {/* Editorial list — no hairline marks, no divide-y */}
         <section aria-label="Hall and space listings" className="flex-1">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-20">
-            <div className="grid gap-0 divide-y divide-ink-line lg:grid-cols-2">
+            <div className="grid gap-0 lg:grid-cols-2">
               {spaces.map((space, i) => (
                 <div
                   key={space.name}
                   className="group relative flex gap-6 py-8 first:pt-0 last:pb-0"
                 >
-                  {/* hover turns the hairline brass */}
-                  <hr
-                    className="mb-0 mt-0 w-0.5 flex-shrink-0 self-stretch bg-muted-2 transition-colors group-hover:bg-brass"
-                    aria-hidden="true"
-                  />
                   <div className="flex flex-col gap-2 pt-1">
                     <dt className="font-display text-2xl text-bone leading-tight">
                       {space.name}
