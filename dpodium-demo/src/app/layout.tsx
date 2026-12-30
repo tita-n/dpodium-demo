@@ -76,7 +76,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1a1a1a",
+  themeColor: "#0D0D0F",
   colorScheme: "light",
 };
 
@@ -98,14 +98,14 @@ export default function RootLayout({
           type="image/svg+xml"
           sizes="any"
         />
-        <meta name="theme-color" content="#1a1a1a" />
+        <meta name="theme-color" content="#0D0D0F" />
       </head>
       <body
-        className={`${inter.variable} ${lora.variable} min-h-full flex flex-col bg-charcoal-50 text-charcoal-800 font-body`}
+        className={`${inter.variable} ${lora.variable} min-h-full flex flex-col bg-obsidian text-bone font-body antialiased`}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-charcoal focus:text-white focus:rounded"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-obsidian focus:text-bone focus:rounded focus:border border-gold/30"
         >
           Skip to main content
         </a>
