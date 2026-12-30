@@ -96,7 +96,8 @@ export default function ContactPage() {
     <>
       <Navbar />
       <main id="main-content" className="flex flex-1 flex-col">
-        <section className="bg-ink border-b border-brass-soft py-12 sm:py-16 lg:py-24">
+        {/* Header */}
+        <section className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.02] text-bone">
               Contact D&apos;Podium
@@ -107,9 +108,11 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* Body */}
         <section aria-label="Enquiry form and contact details" className="flex-1">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-5">
+              {/* Form column */}
               <div className="lg:col-span-3">
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-2xl sm:text-3xl text-bone">
@@ -126,6 +129,7 @@ export default function ContactPage() {
                     aria-label="Event enquiry form"
                     className="mt-8 space-y-6"
                   >
+                    {/* Name + phone row */}
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div>
                         <label
@@ -167,6 +171,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
+                    {/* Event type */}
                     <div>
                       <label
                         htmlFor="eventType"
@@ -187,6 +192,7 @@ export default function ContactPage() {
                       </select>
                     </div>
 
+                    {/* Date + guests row */}
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div>
                         <label
@@ -224,6 +230,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
+                    {/* Message */}
                     <div>
                       <label
                         htmlFor="message"
@@ -241,6 +248,7 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    {/* Status messages */}
                     {state.status === "error" && (
                       <div
                         className="rounded-sm border border-wine text-sm text-wine"
@@ -271,6 +279,7 @@ export default function ContactPage() {
                       </div>
                     )}
 
+                    {/* Submit */}
                     <button
                       type="submit"
                       disabled={state.status === "submitting" || state.status === "sent"}
@@ -320,7 +329,9 @@ export default function ContactPage() {
                 </div>
               </div>
 
+              {/* Side column */}
               <aside className="lg:col-span-2 space-y-6">
+                {/* Call / WhatsApp card */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-xl text-bone">
                     Call or WhatsApp
@@ -352,6 +363,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                {/* Address card */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-xl text-bone">
                     Visit us
@@ -369,6 +381,7 @@ export default function ContactPage() {
                   </address>
                 </div>
 
+                {/* Map card — dark, no white frame */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm overflow-hidden">
                   <div className="aspect-[4/3] w-full">
                     <iframe
