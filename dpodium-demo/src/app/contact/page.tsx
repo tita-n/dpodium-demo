@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 const PHONE = "+234 806 497 6977";
-const PHONE_CLEAN = "+2348064976977";
+const PHONE_CLEAN = "2348064976977";
 const ADDRESS = "31b Aromire Ave, Ikeja, 101233, Lagos, Nigeria";
 const WA_ENQUIRY =
   "Hi, I would like to enquire about D'Podium International Event Centre. " +
@@ -111,20 +111,13 @@ export default function ContactPage() {
             <div className="grid gap-10 lg:grid-cols-5">
               <div className="lg:col-span-3">
                 <div className="rounded-2xl border border-charcoal-700/40 bg-charcoal-800/40 p-6 sm:p-8 backdrop-blur-sm shadow-sm">
-                  <h2 className="font-heading text-2xl font-semibold text-white">
-                    Send an enquiry
-                  </h2>
+                  <h2 className="font-heading text-2xl font-semibold text-white">Send an enquiry</h2>
                   <p className="mt-2 text-sm text-charcoal-300">
                     Fill this in and we will open a WhatsApp chat with your message pre-filled.
                     You can then send it to D&Podium directly.
                   </p>
 
-                  <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    aria-label="Event enquiry form"
-                    className="mt-6 space-y-5"
-                  >
+                  <form onSubmit={handleSubmit} noValidate aria-label="Event enquiry form" className="mt-6 space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-charcoal-200">
@@ -159,9 +152,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="eventType" className="block text-sm font-medium text-charcoal-200">
-                        Event type
-                      </label>
+                      <label htmlFor="eventType" className="block text-sm font-medium text-charcoal-200">Event type</label>
                       <select
                         id="eventType"
                         value={form.eventType}
@@ -177,9 +168,7 @@ export default function ContactPage() {
 
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="date" className="block text-sm font-medium text-charcoal-200">
-                          Event date
-                        </label>
+                        <label htmlFor="date" className="block text-sm font-medium text-charcoal-200">Event date</label>
                         <input
                           id="date"
                           type="date"
@@ -189,9 +178,7 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="guests" className="block text-sm font-medium text-charcoal-200">
-                          Expected guests
-                        </label>
+                        <label htmlFor="guests" className="block text-sm font-medium text-charcoal-200">Expected guests</label>
                         <input
                           id="guests"
                           type="number"
@@ -207,9 +194,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-charcoal-200">
-                        Your message
-                      </label>
+                      <label htmlFor="message" className="block text-sm font-medium text-charcoal-200">Your message</label>
                       <textarea
                         id="message"
                         rows={4}
@@ -306,7 +291,7 @@ export default function ContactPage() {
                   <div className="aspect-[4/3] w-full">
                     <iframe
                       title="D&Podium International Event Centre location on Google Maps"
-                      src={`https://www.google.com/maps/embed/v1/place?key=&q=${encodeURIComponent("31b Aromire Ave, Ikeja, Lagos, Nigeria")}`}
+                      src="https://maps.google.com/maps?q=31b+Aromire+Ave,+Ikeja,+Lagos,+Nigeria&output=embed"
                       className="h-full w-full border-0"
                       allowFullScreen
                       loading="lazy"
