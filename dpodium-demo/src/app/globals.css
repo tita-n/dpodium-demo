@@ -1,93 +1,109 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-charcoal: #1a1a1a;
-  --color-charcoal-900: #0f0f0f;
-  --color-charcoal-800: #1a1a1a;
-  --color-charcoal-700: #262626;
-  --color-charcoal-600: #333333;
-  --color-charcoal-500: #404040;
-  --color-charcoal-400: #6b6b6b;
-  --color-charcoal-300: #8a8a8a;
-  --color-charcoal-200: #c4c4c4;
-  --color-charcoal-100: #e0e0e0;
-  --color-charcoal-50: #f4f4f4;
-
-  --color-gold: #c9a45c;
-  --color-gold-light: #e4c78a;
-  --color-gold-dark: #a8843a;
-  --color-gold-muted: rgba(201, 164, 92, 0.15);
+  --color-obsidian: #0D0D0F;
+  --color-card: #16161A;
+  --color-card-hover: #1C1C20;
+  --color-bone: #F5F1E8;
+  --color-muted: #B8B2A6;
+  --color-muted-dim: #8A8478;
+  --color-gold: #C9A24B;
+  --color-gold-bright: #E4C78A;
+  --color-gold-deep: #A8843A;
+  --color-gold-muted: rgba(201, 164, 75, 0.12);
+  --color-gold-line: rgba(201, 164, 75, 0.25);
 
   --font-heading: var(--font-lora);
   --font-body: var(--font-inter);
 }
 
 :root {
-  --background: #f4f4f4;
-  --foreground: #1a1a1a;
+  --background: #0D0D0F;
+  --foreground: #F5F1E8;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.bg-charcoal { background-color: #1a1a1a; }
-.bg-charcoal-900 { background-color: #0f0f0f; }
-.bg-charcoal-800 { background-color: #1a1a1a; }
-.bg-charcoal-700 { background-color: #262626; }
-.bg-charcoal-600 { background-color: #333333; }
-.bg-charcoal-500 { background-color: #404040; }
-.bg-charcoal-400 { background-color: #6b6b6b; }
-.bg-charcoal-300 { background-color: #8a8a8a; }
-.bg-charcoal-200 { background-color: #c4c4c4; }
-.bg-charcoal-100 { background-color: #e0e0e0; }
-.bg-charcoal-50 { background-color: #f4f4f4; }
+/* Background and surface utilities */
+.bg-obsidian { background-color: #0D0D0F; }
+.bg-card { background-color: #16161A; }
+.bg-card-hover { background-color: #1C1C20; }
 
-.text-gold { color: #c9a45c; }
-.text-gold-light { color: #e4c78a; }
-.text-gold-dark { color: #a8843a; }
+/* Text utilities */
+.text-bone { color: #F5F1E8; }
+.text-muted { color: #B8B2A6; }
+.text-muted-dim { color: #8A8478; }
+.text-gold { color: #C9A24B; }
+.text-gold-bright { color: #E4C78A; }
+.text-gold-deep { color: #A8843A; }
 
-.border-gold { border-color: #c9a45c; }
-.border-gold-light { border-color: #e4c78a; }
+/* Border utilities */
+.border-gold { border-color: #C9A24B; }
+.border-gold-line { border-color: rgba(201, 164, 75, 0.25); }
+.border-gold-soft { border-color: rgba(201, 164, 75, 0.12); }
 
-.bg-gold { background-color: #c9a45c; }
-.bg-gold-light { background-color: #e4c78a; }
-.bg-gold-dark { background-color: #a8843a; }
-.bg-gold-muted { background-color: rgba(201, 164, 92, 0.15); }
-
-html {
-  scroll-behavior: smooth;
-}
-
-::selection {
-  background-color: rgba(201, 164, 92, 0.35);
-  color: #1a1a1a;
-}
-
-*:focus-visible {
-  outline: 2px solid #c9a45c;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-.gold-gradient {
-  background: linear-gradient(135deg, #c9a45c 0%, #a8843a 50%, #c9a45c 100%);
-}
-
+/* Gold shimmer animation */
 .gold-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(201, 164, 92, 0.05) 0%,
-    rgba(201, 164, 92, 0.15) 50%,
-    rgba(201, 164, 92, 0.05) 100%
+    rgba(201, 164, 75, 0.04) 0%,
+    rgba(201, 164, 75, 0.14) 50%,
+    rgba(201, 164, 75, 0.04) 100%
   );
   background-size: 200% 100%;
-  animation: shimmer 3s ease-in-out infinite;
+  animation: shimmer 4s ease-in-out infinite;
 }
 
 @keyframes shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+/* Gold gradient for hero panel */
+.gold-gradient-panel {
+  background: linear-gradient(160deg, #1f1708 0%, #0D0D0F 45%, #161208 100%);
+}
+
+/* Subtle inset shadow for cards */
+.card-inset {
+  box-shadow: inset 0 1px 0 rgba(201, 164, 75, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(201, 164, 75, 0.3);
+  color: #0D0D0F;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid #C9A24B;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A24B;
 }
