@@ -17,7 +17,7 @@ const lora = Lora({
 
 const SITE_URL = "https://dpodium-demo.vercel.app";
 const PHONE = "+234 806 497 6977";
-const PHONE_CLEAN = "+2348064976977";
+const PHONE_CLEAN = "2348064976977";
 const ADDRESS = "31b Aromire Ave, Ikeja, 101233, Lagos, Nigeria";
 
 export const metadata: Metadata = {
