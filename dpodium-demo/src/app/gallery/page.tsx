@@ -16,14 +16,6 @@ const gallery = [
   { label: "Event in progress", caption: "Photo: event in the hall (add your photo)" },
 ];
 
-function tileSpan(index: number): string {
-  const cycle = index % 6;
-  if (cycle === 0) return "col-span-1 sm:col-span-3 lg:col-span-3 aspect-[2/1]";
-  if (cycle === 1 || cycle === 2) return "col-span-1 sm:col-span-2 lg:col-span-2 aspect-square";
-  if (cycle === 3) return "col-span-1 sm:col-span-3 lg:col-span-3 aspect-[2/1]";
-  return "col-span-1 sm:col-span-2 lg:col-span-2 aspect-square";
-}
-
 export default function GalleryPage() {
   return (
     <>
@@ -54,25 +46,24 @@ export default function GalleryPage() {
 
         <section aria-label="Photo gallery" className="flex-1">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-            <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-6">
-              {gallery.map((item, i) => (
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+              {gallery.map((item) => (
                 <div
                   key={item.label}
-                  className={`${tileSpan(i)} dash-brass rounded-sm flex items-center justify-center p-5 sm:p-6 transition-colors hover:bg-ink-2`}
-                  aria-label={item.caption}
+                  className="group flex flex-col"
                 >
-                  <p className="text-sm text-muted-2 leading-relaxed select-none text-center sm:text-left">
-                    {item.caption}
+                  <div
+                    className="aspect-[4/3] dash-brass rounded-sm flex items-center justify-center p-5 sm:p-6 transition-colors hover:bg-ink-2"
+                    aria-label={item.caption}
+                  >
+                    <p className="text-sm text-muted-2 leading-relaxed select-none text-center">
+                      {item.caption}
+                    </p>
+                  </div>
+                  <p className="mt-2 text-sm text-muted">
+                    {item.label}
                   </p>
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-6 grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-              {gallery.map((item) => (
-                <p key={item.label} className="text-sm text-muted">
-                  {item.label}
-                </p>
               ))}
             </div>
           </div>
