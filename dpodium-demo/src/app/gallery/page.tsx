@@ -21,7 +21,7 @@ export default function GalleryPage() {
     <>
       <Navbar />
       <main id="main-content" className="flex flex-1 flex-col">
-        <section className="bg-ink border-b border-brass-soft py-12 sm:py-16 lg:py-24">
+        <section className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.02] text-bone">
               Gallery
