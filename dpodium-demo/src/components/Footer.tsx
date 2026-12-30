@@ -60,7 +60,7 @@ export default function Footer() {
             </address>
             <div className="space-y-3">
               <a
-                href={`tel:${PHONE_CLEAN}`}
+                href={\`tel:${PHONE_CLEAN}\`}
                 className="inline-flex items-center gap-2 text-sm text-bone-soft transition-colors hover:text-bone hover:underline hover:underline-offset-4 hover:decoration-brass"
               >
                 <svg
@@ -78,7 +78,7 @@ export default function Footer() {
                 <span>{PHONE}</span>
               </a>
               <a
-                href={`https://wa.me/${PHONE_CLEAN}`}
+                href={\`https://wa.me/${PHONE_CLEAN}`}
                 className="inline-flex items-center gap-2 text-sm text-bone-soft transition-colors hover:text-bone hover:underline hover:underline-offset-4 hover:decoration-brass"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -105,7 +105,7 @@ export default function Footer() {
               {[
                 { label: "Home", href: "/" },
                 { label: "Halls and spaces", href: "/halls" },
-                { label: "Why D&Podium", href: "/why" },
+                { label: "Why D&apos;Podium", href: "/why" },
                 { label: "Gallery", href: "/gallery" },
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
@@ -114,7 +114,7 @@ export default function Footer() {
                   href={link.href}
                   className="transition-colors hover:text-bone hover:underline hover:underline-offset-4 hover:decoration-brass"
                 >
-                  {link.label.replace("&", "&")}
+                  {link.label}
                 </Link>
               ))}
             </nav>
