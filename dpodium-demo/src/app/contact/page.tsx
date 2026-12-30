@@ -77,7 +77,7 @@ export default function ContactPage() {
 
     update({
       status: "sent",
-      message: "Your enquiry is ready. WhatsApp will open in a new tab — send it to D&Podium.",
+      message: "Your enquiry is ready. WhatsApp will open in a new tab — send it to D&apos;Podium.",
       encodedMsg: url,
     });
 
@@ -97,7 +97,7 @@ export default function ContactPage() {
               Contact
             </p>
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone">
-              Contact D&Podium
+              Contact D&apos;Podium
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
               Send an enquiry through WhatsApp, call or visit the venue on Aromire Avenue.
@@ -117,7 +117,7 @@ export default function ContactPage() {
                   </h2>
                   <p className="mt-2 text-sm text-muted">
                     Fill this in and we will open a WhatsApp chat with your message pre-filled.
-                    You can then send it to D&Podium directly.
+                    You can then send it to D&apos;Podium directly.
                   </p>
 
                   <form
@@ -240,7 +240,7 @@ export default function ContactPage() {
                         rows={4}
                         value={form.message}
                         onChange={set("message")}
-                        placeholder="Anything you'd like D&Podium to know — layout, catering, timing…"
+                        placeholder="Anything you'd like D&apos;Podium to know — layout, catering, timing…"
                         className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-muted-dim transition-all focus:border-gold focus:outline-none focus:shadow-sm resize-y"
                       />
                     </div>
@@ -382,7 +382,7 @@ export default function ContactPage() {
                 <div className="rounded-xl border border-gold-line bg-card overflow-hidden">
                   <div className="aspect-[4/3] w-full">
                     <iframe
-                      title="D&Podium International Event Centre location on Google Maps"
+                      title="D&apos;Podium International Event Centre location on Google Maps"
                       src="https://maps.google.com/maps?q=31b+Aromire+Ave,+Ikeja,+Lagos,+Nigeria&output=embed"
                       className="h-full w-full border-0"
                       allowFullScreen
