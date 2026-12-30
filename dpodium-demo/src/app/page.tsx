@@ -7,37 +7,37 @@ const PHONE_CLEAN = "2348064976977";
 const RATING = 4.4;
 const REVIEW_COUNT = 1481;
 
-/* ---------- stars ---------- */
+/* ---------- stars (brass, single use in hero) ---------- */
 function StarRating({ rating }: { rating: number }) {
   const full = Math.floor(rating);
   const half = rating - full >= 0.5;
   return (
     <span
-      className="inline-flex items-center gap-0.5"
-      style={{ color: "#C9A24B" }}
+      className="inline-flex items-center -rotate-0"
+      style={{ color: "#B08A4A" }}
       aria-label={`${rating} out of 5 stars`}
     >
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
           viewBox="0 0 24 24"
-          className="h-5 w-5"
+          className="h-4.5 w-4.5"
           aria-hidden="true"
           fill={
             i < full
-              ? "#C9A24B"
+              ? "#B08A4A"
               : i === full && half
               ? "url(#starHalf)"
               : "none"
           }
-          stroke="#C9A24B"
+          stroke="#B08A4A"
           strokeWidth="1"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
           <defs>
             <linearGradient id="starHalf">
-              <stop offset="50%" stopColor="#C9A24B" />
+              <stop offset="50%" stopColor="#B08A4A" />
               <stop offset="50%" stopColor="none" />
             </linearGradient>
           </defs>
@@ -48,9 +48,9 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-/* ============================================================
-   HOME PAGE
-   ============================================================ */
+const SECTION_LG = "py-12 sm:py-16 lg:py-24";
+const MAX = "max-w-[1120px]";
+
 export default function HomePage() {
   return (
     <>
@@ -58,534 +58,382 @@ export default function HomePage() {
       <main id="main-content" className="flex flex-1 flex-col">
 
         {/* ============================================================
-           HERO  —  two-column on desktop, stacked on mobile
-           Left: name, tagline, rating, CTAs, quick facts
-           Right: designed panel (gold-gradient, monogram, address)
+           HERO — one column of type on the left, programme card on the right.
+           Mobile: stacked, card under the buttons as a single bordered strip.
            ============================================================ */}
-        <section className="relative overflow-hidden bg-obsidian border-b border-gold-soft py-16 sm:py-20 lg:py-24" aria-label="Introduction">
-          {/* top gold hairline */}
-          <div className="absolute inset-x-0 top-0 h-[1px] bg-gold/40" aria-hidden="true" />
-          <div className="absolute inset-x-0 top-[1px] h-[2px] bg-gold-shimmer" aria-hidden="true" />
+        <section
+          className={`relative overflow-hidden bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          aria-label="Introduction"
+        >
+          {/* top hairline */}
+          <div className="absolute inset-x-0 top-0 h-[1px] bg-brass-line opacity-60" aria-hidden="true" />
 
-          {/* corner accents */}
-          <div className="absolute -top-20 -right-20 h-40 w-40 border-r-2 border-b-2 border-gold/15 rounded-r-none pointer-events-none sm:block" aria-hidden="true" />
-          <div className="absolute -bottom-20 -left-20 h-40 w-40 border-l-2 border-t-2 border-gold/15 rounded-t-none pointer-events-none sm:block" aria-hidden="true" />
+          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+            <div className="grid gap-16 lg:grid-cols-12 lg:gap-16">
 
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-
-              {/* ---------- LEFT COLUMN ---------- */}
-              <div className="max-w-xl">
-                {/* eyebrow */}
-                <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-gold-bright animate-pulse" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold" />
-                  </span>
-                  Open 24 hours · Ikeja, Lagos
+              {/* LEFT — type column */}
+              <div className={`lg:col-span-7 ${"hero-fade"}`}>
+                {/* meta line — one small sentence-case line only */}
+                <p className="mb-6 text-xs uppercase tracking-[0.18em] text-brass">
+                  Event venue in Ikeja, Lagos
                 </p>
 
-                {/* name */}
-                <h1 className="font-heading text-4xl font-bold tracking-tight text-bone sm:text-5xl lg:text-6xl">
-                  D&apos;<span className="text-gold">Podium</span>
+                {/* name — one headline, no second logo in the panel */}
+                <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-[-0.015] text-bone">
+                  D&apos;<span className="text-brass">Podium</span>
                   <br />
-                  <span className="font-light text-bone/80">International Event Centre</span>
+                  <span className="text-bone-soft">
+                    International Event Centre
+                  </span>
                 </h1>
 
                 {/* tagline */}
-                <p className="mt-5 text-xl leading-relaxed text-muted sm:text-2xl">
-                  Event venue in Ikeja, Lagos.
+                <p className="mt-6 text-xl sm:text-2xl leading-relaxed text-bone-soft max-w-[480px]">
+                  Events in Ikeja, open around the clock.
                 </p>
 
-                {/* rating pill */}
-                <div className="mt-6 flex items-center gap-3 rounded-xl border border-gold-soft bg-card px-5 py-3 card-inset">
+                {/* rating — inline with the star, plain line, no pill */}
+                <p className="mt-6 flex items-center gap-3 text-base text-bone">
                   <StarRating rating={RATING} />
-                  <span className="text-lg font-semibold text-bone">{RATING}</span>
-                  <span className="text-muted-dim">·</span>
+                  <span className="font-medium">{RATING}</span>
                   <span className="text-muted">
-                    from{" "}
-                    <span className="font-semibold text-bone">{REVIEW_COUNT.toLocaleString()}</span>{" "}
-                    Google reviews
+                    from {REVIEW_COUNT.toLocaleString()} reviews
                   </span>
-                </div>
+                </p>
 
-                {/* CTA buttons */}
-                <div className="mt-8 flex flex-wrap gap-4 sm:gap-5">
+                {/* two buttons, plain labels, no arrows */}
+                <div className="mt-9 flex flex-wrap gap-4 sm:gap-5">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-obsidian shadow-lg shadow-gold/20 transition-all hover:bg-gold-bright hover:shadow-xl hover:shadow-gold/30 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+                    className="inline-flex items-center justify-center rounded-full bg-brass px-7 py-3.5 text-sm font-semibold text-ink shadow-sm shadow-brass/20 transition-colors hover:bg-bone hover:shadow-md focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                   >
                     Plan your event
-                    <svg viewBox="0 0 24 24" className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
                   </Link>
                   <a
                     href={`https://wa.me/${PHONE_CLEAN}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre.`}
-                    className="inline-flex items-center justify-center rounded-full border-2 border-gold/50 px-7 py-3.5 text-sm font-semibold text-gold transition-all hover:bg-gold-muted hover:border-gold hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
+                    className="inline-flex items-center justify-center rounded-full border-2 border-brass-line px-7 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg viewBox="0 0 24 24" className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" fill="currentColor">
-                      <path d="M17.472 14.382c-.297-.17-.65-.171-.95-.022l-2.124.848-1.567-.557-1.085 1.085 1.567 1.567 1.085-1.085 2.124.848c.297.17.65.171.95.022l2.124-.848 1.567.557-1.085-1.085-1.567-1.567-1.085 1.085zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                    </svg>
-                    Call or WhatsApp
+                    Call the venue
                   </a>
                 </div>
 
-                {/* quick facts */}
-                <div className="mt-12 grid gap-5 sm:grid-cols-3">
-                  {[
-                    {
-                      icon: (
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                        </svg>
-                      ),
-                      label: "Open 24 hours",
-                    },
-                    {
-                      icon: (
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
-                        </svg>
-                      ),
-                      label: "31b Aromire Ave, Ikeja",
-                    },
-                    {
-                      icon: (
-                        <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                        </svg>
-                      ),
-                      label: "Over 500 guests",
-                    },
-                  ].map((fact) => (
-                    <div key={fact.label} className="flex items-start gap-3">
-                      {fact.icon}
-                      <span className="text-sm text-muted">{fact.label}</span>
-                    </div>
-                  ))}
+                {/* quick facts line — one quiet row separated by thin rules, no pills */}
+                <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+                  <span>4.4 from 1,481 reviews</span>
+                  <span className="rule-ink w-6 self-stretch" aria-hidden="true" />
+                  <span>Open 24 hours</span>
+                  <span className="rule-ink w-6 self-stretch" aria-hidden="true" />
+                  <span>31b Aromire Ave, Ikeja</span>
+                  <span className="rule-ink w-6 self-stretch hidden sm:inline" aria-hidden="true" />
+                  <span className="hidden sm:inline">Large events over 500 guests get tight</span>
                 </div>
               </div>
 
-              {/* ---------- RIGHT COLUMN: DESIGNED PANEL ---------- */}
-              <div className="relative hidden lg:block">
-                <div className="gold-gradient-panel rounded-2xl overflow-hidden">
-                  {/* subtle grain / texture overlay */}
-                  <div
-                    className="absolute inset-0 opacity-[0.06]"
-                    style={{
-                      backgroundImage: `repeating-linear-gradient(45deg, rgba(201,164,75,0.25) 0px, rgba(201,164,75,0.25) 1px, transparent 1px, transparent 4px)`,
-                    }}
-                    aria-hidden="true"
-                  />
+              {/* RIGHT — programme card (tall narrow, no gradient, no second logo) */}
+              <aside className="hidden lg:block lg:col-span-5" aria-label="Venue details">
+                <div className="programme-card relative h-full min-h-[340px] rounded-sm p-7 sm:p-8 flex flex-col justify-between">
+                  {/* top label */}
+                  <p className="text-xs uppercase tracking-[0.2em] text-muted">
+                    Programme
+                  </p>
 
-                  {/* gold border frame */}
-                  <div className="absolute inset-[3px] rounded-xl border border-gold/20 pointer-events-none" aria-hidden="true" />
-
-                  {/* inner content */}
-                  <div className="relative h-full flex flex-col justify-between gap-6 p-8 sm:p-10">
-                    {/* top: small label */}
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-bright/70">
-                        D&apos;Podium<br />International Event Centre
-                      </p>
-                      <p className="mt-1 text-[10px] uppercase tracking-widest text-muted-dim">
-                        Event venue · Ikeja, Lagos
-                      </p>
-                    </div>
-
-                    {/* center: large serif monogram */}
-                    <div className="flex flex-1 flex-col items-center justify-center text-center">
-                      <p className="font-heading text-6xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-gold leading-none">
-                        D&apos;Podium
-                      </p>
-                      <p className="mt-3 font-heading text-lg sm:text-xl font-light text-bone/70 tracking-wide">
-                        International Event Centre
-                      </p>
-                      {/* decorative gold line */}
-                      <div className="mt-5 h-[1px] w-20 bg-gold/40" aria-hidden="true" />
-                      <p className="mt-4 text-sm text-muted">
-                        Open 24 hours
-                      </p>
-                    </div>
-
-                    {/* bottom: address + badge */}
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="flex items-center gap-2 rounded-full border border-gold/20 bg-card px-4 py-1.5 text-xs text-gold-bright">
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                        </svg>
-                        Always open
-                      </div>
-                      <address className="not-italic text-center text-sm text-muted" style={{ fontStyle: "normal" }}>
-                        31b Aromire Ave, Ikeja
-                        <br />
+                  {/* three separate lines with thin brass rules between */}
+                  <div className="flex flex-col gap-0">
+                    <div className="flex items-start justify-between gap-4">
+                      <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
+                        31b Aromire Ave, Ikeja<br />
                         101233, Lagos, Nigeria
                       </address>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile panel: shows below the hero content on small screens */}
-            <div className="mt-12 lg:hidden">
-              <div className="gold-gradient-panel rounded-2xl overflow-hidden">
-                <div className="absolute inset-[3px] rounded-xl border border-gold/20 pointer-events-none" aria-hidden="true" />
-                <div className="relative flex h-48 flex-col justify-between gap-4 p-6 sm:p-8">
-                  <div className="text-center">
-                    <p className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-gold leading-none">
-                      D&apos;Podium
-                    </p>
-                    <p className="mt-2 text-sm text-muted">International Event Centre</p>
-                  </div>
-                  <div className="flex flex-col items-center gap-2 text-center">
-                    <div className="flex items-center gap-2 rounded-full border border-gold/20 bg-card px-4 py-1.5 text-xs text-gold-bright">
-                      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      Always open · Ikeja, Lagos
+                    <div className="rule-brass my-5 w-full" aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-4">
+                      <p className="text-sm text-bone">
+                        Open 24 hours
+                      </p>
                     </div>
-                    <address className="not-italic text-xs text-muted" style={{ fontStyle: "normal" }}>
-                      31b Aromire Ave, Ikeja
-                    </address>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-           STATS STRIP
-           ============================================================ */}
-        <section className="bg-obsidian border-y border-gold-soft py-16 sm:py-20 lg:py-24" aria-label="Key facts">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  label: "Rating",
-                  value: "4.4",
-                  sub: "from 1,481 reviews",
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ),
-                },
-                {
-                  label: "Opening",
-                  value: "Open 24 hours",
-                  sub: "Late events, early call-times",
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  ),
-                },
-                {
-                  label: "Address",
-                  value: "31b Aromire Ave",
-                  sub: "Ikeja, 101233, Lagos",
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
-                    </svg>
-                  ),
-                },
-                {
-                  label: "Guest note",
-                  value: "Over 500 guests",
-                  sub: "Can get tight — plan early",
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                    </svg>
-                  ),
-                },
-              ].map((item) => (
-                <div key={item.label} className="flex gap-4 rounded-xl border border-gold-soft bg-card px-5 py-5 card-inset">
-                  <span className="mt-0.5 shrink-0">{item.icon}</span>
-                  <div>
-                    <dt className="text-xs font-medium uppercase tracking-widest text-muted-dim">{item.label}</dt>
-                    <dd className="mt-1 text-lg font-semibold text-bone">{item.value}</dd>
-                    <dd className="mt-0.5 text-sm text-muted">{item.sub}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        {/* ============================================================
-           THE SPACE — preview cards linking to /halls
-           ============================================================ */}
-        <section className="bg-obsidian border-b border-gold-soft py-16 sm:py-20 lg:py-24" aria-label="The space">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-              The space
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-bone">
-              What you get
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-              A large multi-purpose hall plus kitchenette, VIP lounges, a food court, a dessert studio
-              and more. Here are a few of the spaces you can book.
-            </p>
-
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  name: "Main Event Hall",
-                  tagline: "Large · Divisible",
-                  body: "A large main hall that can be divided into smaller halls for one big event or several rooms at once.",
-                  href: "/halls",
-                },
-                {
-                  name: "Kitchenette",
-                  tagline: "On site",
-                  body: "A spacious kitchenette on site, useful when you bring your own caterers or need prep space.",
-                  href: "/halls",
-                },
-                {
-                  name: "VIP Lounges",
-                  tagline: "For special guests",
-                  body: "VIP lounges available for special guests, dignitaries or your closest guests.",
-                  href: "/halls",
-                },
-                {
-                  name: "Basketball Court",
-                  tagline: "Activity area",
-                  body: "A basketball court on the premises, adding an activity area to a larger event or gathering.",
-                  href: "/halls",
-                },
-              ].map((space) => (
-                <Link
-                  key={space.name}
-                  href={space.href}
-                  className="group block rounded-xl border border-gold-line bg-card px-6 py-6 card-inset transition-all hover:border-gold hover:bg-card-hover hover:shadow-lg hover:shadow-gold/5"
-                >
-                  <p className="text-xs font-medium uppercase tracking-widest text-muted-dim">{space.tagline}</p>
-                  <h3 className="mt-2 font-heading text-xl font-semibold text-bone">{space.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{space.body}</p>
-                  <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-gold transition-colors group-hover:text-gold-bright">
-                    See all spaces
-                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                  </p>
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                href="/halls"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold-muted px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                View all halls and spaces
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-           WHY D'PODIUM — 4 short points with icons
-           ============================================================ */}
-        <section className="bg-obsidian border-b border-gold-soft py-16 sm:py-20 lg:py-24" aria-label="Why D'Podium">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-              Why D&apos;Podium
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-bone">
-              Why guests choose it
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-              What makes this venue stand out, drawn from the listing and from what reviewers say.
-            </p>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  ),
-                  title: "Open 24 hours",
-                  body: "The venue is open 24 hours, so late events and early call-times are possible.",
-                },
-                {
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" />
-                      <path d="M12 13v4M12 8h.01" strokeWidth="2" />
-                    </svg>
-                  ),
-                  title: "Parking with a fire exit",
-                  body: "Reviewers mention spacious parking with a fire exit, useful for events with many guests.",
-                },
-                {
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 3v18M3 12h18" strokeWidth="2" />
-                      <circle cx="12" cy="12" r="3" fill="currentColor" />
-                    </svg>
-                  ),
-                  title: "AC and sound proofing",
-                  body: "Reviewers describe strong air conditioning and lighting, and sound proofing across the venue.",
-                },
-                {
-                  icon: (
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 text-gold" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6 13.87A8 8 0 005.67 3.5c0 1.3.7 2.5 1.93 3.22" /><path d="M2 22a8 8 0 0010.47-4.52" />
-                      <path d="M18.33 16.5A8 8 0 0018.17 11.5c0 1.3-.7 2.5-1.93 3.22" />
-                      <path d="M22 2h-4.5A9 9 0 0017 11.5" />
-                    </svg>
-                  ),
-                  title: "On-site kitchen & food court",
-                  body: "A spacious kitchenette and a food court on site, plus a dessert studio for your guests.",
-                },
-              ].map((point) => (
-                <div key={point.title} className="flex gap-4 rounded-xl border border-gold-soft bg-card px-5 py-5 card-inset">
-                  <span className="shrink-0">{point.icon}</span>
-                  <div>
-                    <h3 className="font-heading text-base font-semibold text-bone">{point.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{point.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 text-center">
-              <Link
-                href="/why"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold-muted px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                Read more reasons
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-           GALLERY STRIP — 4 placeholders linking to /gallery
-           ============================================================ */}
-        <section className="bg-obsidian border-b border-gold-soft py-16 sm:py-20 lg:py-24" aria-label="Gallery preview">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-              Gallery
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-bone">
-              Your photos here
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-              This demo shows where your real photos will go. Each placeholder is labelled so you can
-              drop in your own images before going live.
-            </p>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                { label: "Main hall", caption: "Photo: main hall (add your photo)" },
-                { label: "VIP lounge", caption: "Photo: VIP lounge (add your photo)" },
-                { label: "Kitchenette", caption: "Photo: kitchenette (add your photo)" },
-                { label: "Basketball court", caption: "Photo: basketball court (add your photo)" },
-              ].map((item) => (
-                <Link
-                  key={item.label}
-                  href="/gallery"
-                  className="group block rounded-xl border border-gold-line bg-card overflow-hidden card-inset transition-all hover:border-gold hover:bg-card-hover hover:shadow-lg hover:shadow-gold/5"
-                >
-                  {/* placeholder visual */}
-                  <div className="aspect-video flex items-center justify-center bg-card">
-                    <div className="flex flex-col items-center gap-3 text-center">
-                      <svg viewBox="0 0 24 24" className="h-10 w-10 text-muted-dim group-hover:text-gold transition-colors" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" />
-                        <circle cx="12" cy="13" r="4" />
-                      </svg>
-                      <p className="text-xs text-muted-dim group-hover:text-muted transition-colors max-w-[200px]">
-                        {item.caption}
+                    <div className="rule-brass my-5 w-full" aria-hidden="true" />
+                    <div className="flex items-start justify-between gap-4">
+                      <p className="text-sm text-bone">
+                        <span className="font-medium">{RATING}</span>
+                        <span className="text-muted ml-1">/ 5</span>
+                        <span className="text-muted ml-2">·</span>
+                        <span className="text-muted">{REVIEW_COUNT.toLocaleString()} reviews</span>
                       </p>
                     </div>
                   </div>
-                  {/* label chip — below the placeholder, no overlap */}
-                  <div className="flex items-center justify-between gap-3 px-4 py-3 border-t border-gold-soft">
-                    <span className="text-xs font-medium uppercase tracking-widest text-gold">{item.label}</span>
-                    <span className="shrink-0 text-xs text-muted-dim group-hover:text-gold transition-colors">
-                      View gallery
-                    </span>
-                  </div>
-                </Link>
-              ))}
+
+                  {/* bottom: small mark */}
+                  <p className="text-[10px] uppercase tracking-[0.25em] text-muted-2 leading-relaxed">
+                    D&apos;Podium International Event Centre
+                  </p>
+                </div>
+              </aside>
             </div>
 
-            <div className="mt-10 text-center">
+            {/* Mobile programme strip — single bordered strip under the buttons */}
+            <div className="mt-10 lg:hidden" aria-label="Venue details">
+              <div className="programme-card rounded-sm p-5 sm:p-6 flex flex-col gap-3">
+                <p className="text-xs uppercase tracking-[0.2em] text-muted">Programme</p>
+                <address className="not-italic text-sm text-bone leading-relaxed" style={{ fontStyle: "normal" }}>
+                  31b Aromire Ave, Ikeja<br />
+                  101233, Lagos, Nigeria
+                </address>
+                <div className="rule-brass w-full" aria-hidden="true" />
+                <p className="text-sm text-bone">
+                  Open 24 hours
+                </p>
+                <div className="rule-brass w-full" aria-hidden="true" />
+                <p className="text-sm text-bone">
+                  <span className="font-medium">{RATING}</span>
+                  <span className="text-muted ml-1">/ 5</span>
+                  <span className="text-muted ml-2">·</span>
+                  <span className="text-muted">{REVIEW_COUNT.toLocaleString()} reviews</span>
+                </p>
+                <div className="rule-brass w-full" aria-hidden="true" />
+                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-2 leading-relaxed text-right">
+                  D&apos;Podium International Event Centre
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+           THE SPACE — editorial two-column list, not cards.
+           Hairline rule, serif name left, one sentence right; hover turns rule brass.
+           ============================================================ */}
+        <section
+          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          aria-label="The space"
+        >
+          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+            <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
+              What you get
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted max-w-[48em]">
+              A large multi-purpose hall plus kitchenette, changing rooms, VIP lounges, a food court, a dessert studio and a basketball court. Here are a few of the spaces you can book.
+            </p>
+
+            {/* editorial list */}
+            <dl className="mt-10 grid gap-0 divide-y divide-ink-line lg:grid-cols-2">
+              {[
+                {
+                  name: "Main Event Hall",
+                  body: "A large main hall that can be divided into smaller halls for one big event or several rooms at once.",
+                },
+                {
+                  name: "Kitchenette",
+                  body: "A spacious kitchenette on site, useful when you bring your own caterers or need prep space.",
+                },
+                {
+                  name: "Changing rooms",
+                  body: "Changing rooms on the premises for guests, bridal parties, vendors or performers.",
+                },
+                {
+                  name: "VIP lounges",
+                  body: "VIP lounges available for special guests, dignitaries or your closest guests.",
+                },
+                {
+                  name: "Food court",
+                  body: "A food court area on the premises for guests to eat and move around during an event.",
+                },
+                {
+                  name: "Dessert studio",
+                  body: "A dessert studio on the premises, suited to desserts, cakes and a dessert station for your guests.",
+                },
+                {
+                  name: "Basketball court",
+                  body: "A basketball court on the premises, which can add an activity area to a larger event or gathering.",
+                },
+              ].map((row, i) => (
+                <div
+                  key={row.name}
+                  className={`group relative flex gap-6 py-6 first:pt-0 last:pb-0 ${i < 4 ? "lg:col-span-1" : "lg:col-span-2"}`}
+                >
+                  {/* hover turns the hairline brass */}
+                  <hr
+                    className="mb-0 mt-0 w-0.5 flex-shrink-0 self-stretch bg-muted-2 transition-colors group-hover:bg-brass"
+                    aria-hidden="true"
+                  />
+                  <div className="flex flex-col gap-1 pt-1">
+                    <dt className="font-display text-xl font-semibold text-bone leading-tight">
+                      {row.name}
+                    </dt>
+                    <dd className="text-base text-muted leading-relaxed max-w-prose">
+                      {row.body}
+                    </dd>
+                  </div>
+                  <div className="hidden lg:block" />
+                </div>
+              ))}
+            </dl>
+
+            {/* one link to the full list — no arrow */}
+            <div className="mt-10">
               <Link
-                href="/gallery"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold-muted px-6 py-3 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian focus-visible:outline-2 focus-visible:outline-gold"
+                href="/halls"
+                className="inline-flex items-center justify-center text-sm font-medium text-brass transition-colors hover:text-bone hover:border-b border-brass-soft pb-0.5"
               >
-                Open full gallery
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                See all spaces
               </Link>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-           CLOSING BAND — strong CTA
+           WHY GUESTS CHOOSE IT — three points, one brass rule above, no icon grid.
            ============================================================ */}
-        <section className="bg-obsidian border-t border-gold-soft relative overflow-hidden py-16 sm:py-20 lg:py-24" aria-label="Call to action">
-          {/* decorative gold accents */}
-          <div className="absolute -top-16 -right-16 h-32 w-32 border-r-2 border-b-2 border-gold/10 rounded-r-none pointer-events-none sm:block" aria-hidden="true" />
-          <div className="absolute -bottom-16 -left-16 h-32 w-32 border-l-2 border-t-2 border-gold/10 rounded-t-none pointer-events-none sm:block" aria-hidden="true" />
-
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-              Plan your event
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone">
-              Plan your event at D&apos;Podium
+        <section
+          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          aria-label="Why guests choose it"
+        >
+          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+            <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
+              Why guests choose it
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted mx-auto">
-              A large multi-purpose hall in Ikeja, open 24 hours. Send an enquiry through WhatsApp or call us.
+            <p className="mt-4 text-lg leading-relaxed text-muted max-w-[48em]">
+              What makes this venue stand out, drawn from the listing and from what reviewers say.
             </p>
 
-            <div className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-5">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-obsidian shadow-lg shadow-gold/20 transition-all hover:bg-gold-bright hover:shadow-xl hover:shadow-gold/30 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
-              >
-                Plan your event
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-              <a
-                href={`https://wa.me/${PHONE_CLEAN}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre.`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold/50 px-7 py-3.5 text-sm font-semibold text-gold transition-all hover:bg-gold-muted hover:border-gold hover:text-gold-bright focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.17-.65-.171-.95-.022l-2.124.848-1.567-.557-1.085 1.085 1.567 1.567 1.085-1.085 2.124.848c.297.17.65.171.95.022l2.124-.848 1.567.557-1.085-1.085-1.567-1.567-1.085 1.085zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                </svg>
-                Call or WhatsApp
-              </a>
+            {/* one brass rule above the three lines */}
+            <div className="mt-10 rule-brass" aria-hidden="true" />
+
+            <div className="mt-6 grid gap-8 sm:grid-cols-3">
+              {[
+                "On Aromire Avenue in Ikeja, with a clear address of 31b Aromire Ave, Ikeja, 101233.",
+                "Open 24 hours, so late events and early call-times are possible.",
+                "Reviewers mention spacious parking with a fire exit, strong air conditioning and lighting, sound proofing, an on-site kitchen, and restrooms with attendants.",
+              ].map((line) => (
+                <p key={line} className="text-base text-bone leading-relaxed max-w-prose">
+                  {line}
+                </p>
+              ))}
             </div>
 
-            <p className="mt-8 text-sm text-muted">
-              {PHONE} · 31b Aromire Ave, Ikeja, Lagos
+            {/* one link — no arrow */}
+            <div className="mt-10">
+              <Link
+                href="/why"
+                className="inline-flex items-center justify-center text-sm font-medium text-brass transition-colors hover:text-bone hover:border-b border-brass-soft pb-0.5"
+              >
+                Read the full reasons
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+           GALLERY STRIP — scrapbook grid: one wide tile, two small, dashed brass placeholders.
+           Label under each tile in small sentence case, no chip inside.
+           ============================================================ */}
+        <section
+          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          aria-label="Gallery preview"
+        >
+          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+            <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
+              Your photos here
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted max-w-[48em]">
+              This demo shows where your real photos will go. Each placeholder is labelled so you can drop in your own images before going live.
             </p>
+
+            <div className="mt-10 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {/* wide tile */}
+              <div className="col-span-1 sm:col-span-2 lg:col-span-2 aspect-[4/3] dash-brass rounded-sm flex items-center justify-center p-6">
+                <p className="text-sm text-muted-2 leading-relaxed text-center select-none">
+                  Photo: main hall (add your photo)
+                </p>
+              </div>
+
+              {/* small tile */}
+              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
+                <p className="text-sm text-muted-2 leading-relaxed select-none">
+                  Photo: VIP lounge (add your photo)
+                </p>
+              </div>
+
+              {/* small tile */}
+              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
+                <p className="text-sm text-muted-2 leading-relaxed select-none">
+                  Photo: kitchenette (add your photo)
+                </p>
+              </div>
+
+              {/* small tile */}
+              <div className="aspect-square dash-brass rounded-sm flex items-center justify-center p-5">
+                <p className="text-sm text-muted-2 leading-relaxed select-none">
+                  Photo: basketball court (add your photo)
+                </p>
+              </div>
+            </div>
+
+            {/* labels under each tile — small sentence case, no chip */}
+            <div className="mt-4 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                "Main hall",
+                "VIP lounge",
+                "Kitchenette",
+                "Basketball court",
+              ].map((label) => (
+                <p key={label} className="text-sm text-muted">
+                  {label}
+                </p>
+              ))}
+            </div>
+
+            {/* one link — no arrow */}
+            <div className="mt-10">
+              <Link
+                href="/gallery"
+                className="inline-flex items-center justify-center text-sm font-medium text-brass transition-colors hover:text-bone hover:border-b border-brass-soft pb-0.5"
+              >
+                Open full gallery
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+           CLOSING BAND — deep wine block, serif sentence, two bone buttons on wine.
+           One bold accent, used in one place only.
+           ============================================================ */}
+        <section
+          className="bg-wine relative overflow-hidden border-t border-wine"
+          aria-label="Call to action"
+        >
+          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8 py-[120px]`}>
+            <div className="max-w-2xl">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-[-0.02] text-bone">
+                Plan your event at D&apos;Podium
+              </h2>
+              <p className="mt-5 text-lg text-bone-soft leading-relaxed max-w-xl">
+                A large multi-purpose hall in Ikeja, open 24 hours. Send an enquiry through WhatsApp or call us.
+              </p>
+
+              <div className="mt-10 flex flex-wrap gap-4 sm:gap-5">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center rounded-full bg-bone px-7 py-3.5 text-sm font-semibold text-wine-2 transition-colors hover:bg-wine hover:text-bone focus-visible:outline-2 focus-visible:outline-bone focus-visible:outline-offset-2"
+                >
+                  Plan your event
+                </Link>
+                <a
+                  href={`https://wa.me/${PHONE_CLEAN}?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20D%27Podium%20International%20Event%20Centre.`}
+                  className="inline-flex items-center justify-center rounded-full border-2 border-bone px-7 py-3.5 text-sm font-semibold text-bone transition-colors hover:bg-bone hover:text-wine-2 focus-visible:outline-2 focus-visible:outline-bone focus-visible:outline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Call the venue
+                </a>
+              </div>
+
+              <p className="mt-8 text-sm text-bone-soft text-center sm:text-left">
+                {PHONE} · 31b Aromire Ave, Ikeja, Lagos
+              </p>
+            </div>
           </div>
         </section>
 
