@@ -48,12 +48,6 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-const SECTION_LG = "py-12 sm:py-16 lg:py-24";
-const MAX = "max-w-[1120px]";
-
-/* ============================================================
-   HOME PAGE
-   ============================================================ */
 export default function HomePage() {
   return (
     <>
@@ -65,17 +59,17 @@ export default function HomePage() {
            Mobile: stacked, card under the buttons as a single bordered strip.
            ============================================================ */}
         <section
-          className={`relative overflow-hidden bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          className="relative overflow-hidden bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24"
           aria-label="Introduction"
         >
           {/* top hairline */}
           <div className="absolute inset-x-0 top-0 h-[1px] bg-brass-line opacity-60" aria-hidden="true" />
 
-          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <div className="grid gap-16 lg:grid-cols-12 lg:gap-16">
 
               {/* LEFT — type column */}
-              <div className={`lg:col-span-7 ${"hero-fade"}`}>
+              <div className="lg:col-span-7 hero-fade">
                 {/* meta line — one small sentence-case line only */}
                 <p className="mb-6 text-xs uppercase tracking-[0.18em] text-brass">
                   Event venue in Ikeja, Lagos
@@ -122,8 +116,8 @@ export default function HomePage() {
                   </a>
                 </div>
 
-                {/* quick facts line — one quiet row separated by thin rules, no pills */}
-                <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+                {/* quick facts line — desktop only; mobile shows the programme card */}
+                <div className="mt-12 hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
                   <span>4.4 from 1,481 reviews</span>
                   <span className="rule-ink w-6 self-stretch" aria-hidden="true" />
                   <span>Open 24 hours</span>
@@ -190,13 +184,12 @@ export default function HomePage() {
 
         {/* ============================================================
            THE SPACE — editorial two-column list, not cards.
-           Hairline rule, serif name left, one sentence right; hover turns rule brass.
            ============================================================ */}
         <section
-          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24"
           aria-label="The space"
         >
-          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
               What you get
             </h2>
@@ -204,7 +197,7 @@ export default function HomePage() {
               A large multi-purpose hall plus kitchenette, changing rooms, VIP lounges, a food court, a dessert studio and a basketball court. Here are a few of the spaces you can book.
             </p>
 
-            {/* editorial list — no hairline marks, no divide-y */}
+            {/* editorial list */}
             <dl className="mt-10 grid gap-0 lg:grid-cols-2">
               {[
                 {
@@ -268,13 +261,13 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-           WHY GUESTS CHOOSE IT — three points, one brass rule above, no icon grid.
+           WHY GUESTS CHOOSE IT — three points, one brass rule above.
            ============================================================ */}
         <section
-          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24"
           aria-label="Why guests choose it"
         >
-          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
               Why guests choose it
             </h2>
@@ -310,13 +303,13 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-           GALLERY STRIP — four equal 4:3 tiles, one row desktop, 2x2 mobile, caption under each tile.
+           GALLERY STRIP — four equal 4:3 tiles.
            ============================================================ */}
         <section
-          className={`bg-ink border-b border-brass-soft ${SECTION_LG}`}
+          className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24"
           aria-label="Gallery preview"
         >
-          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8`}>
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h2 className="font-display text-3xl sm:text-4xl leading-tight tracking-[-0.02] text-bone">
               Your photos here
             </h2>
@@ -364,13 +357,12 @@ export default function HomePage() {
 
         {/* ============================================================
            CLOSING BAND — deep wine block, serif sentence, two bone buttons on wine.
-           One bold accent, used in one place only.
            ============================================================ */}
         <section
           className="bg-wine relative overflow-hidden border-t border-wine"
           aria-label="Call to action"
         >
-          <div className={`mx-auto ${MAX} px-5 sm:px-6 lg:px-8 py-[120px]`}>
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-[120px]">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-[-0.02] text-bone">
                 Plan your event at D&apos;Podium
