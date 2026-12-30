@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       "Premium event venue in Ikeja, Lagos. Large multi-purpose hall, VIP lounges, kitchenette, food court. Open 24 hours.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.svg",
         width: 1200,
         height: 630,
         alt: "D'Podium International Event Centre",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: "D'Podium International Event Centre | Event Venue in Ikeja, Lagos",
     description:
       "Premium event venue in Ikeja, Lagos. Open 24 hours. Rated 4.4 from 1,481 reviews.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image.svg"],
   },
   robots: {
     index: true,
@@ -97,15 +97,6 @@ export default function RootLayout({
           href="/favicon.svg"
           type="image/svg+xml"
           sizes="any"
-        />
-        <link
-          rel="icon"
-          href="/favicon.ico"
-          type="image/x-icon"
-        />
-        <link
-          rel="apple-touch-icon"
-          href="/apple-touch-icon.png"
         />
         <meta name="theme-color" content="#1a1a1a" />
       </head>
