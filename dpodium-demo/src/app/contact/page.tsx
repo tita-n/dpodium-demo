@@ -79,7 +79,7 @@ export default function ContactPage() {
     ].join("\n");
 
     const encoded = encodeURIComponent(body);
-    const url = `https://wa.me/${PHONE_CLEAN}?text=${encoded}`;
+    const url = \`https://wa.me/${PHONE_CLEAN}?text=${encoded}\`;
 
     update({
       status: "sent",
@@ -96,7 +96,6 @@ export default function ContactPage() {
     <>
       <Navbar />
       <main id="main-content" className="flex flex-1 flex-col">
-        {/* Header */}
         <section className="bg-ink border-b border-brass-soft py-12 sm:py-16 lg:py-24">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.02] text-bone">
@@ -108,11 +107,9 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Body */}
         <section aria-label="Enquiry form and contact details" className="flex-1">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-5">
-              {/* Form column */}
               <div className="lg:col-span-3">
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-2xl sm:text-3xl text-bone">
@@ -129,7 +126,6 @@ export default function ContactPage() {
                     aria-label="Event enquiry form"
                     className="mt-8 space-y-6"
                   >
-                    {/* Name + phone row */}
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div>
                         <label
@@ -171,7 +167,6 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    {/* Event type */}
                     <div>
                       <label
                         htmlFor="eventType"
@@ -183,7 +178,7 @@ export default function ContactPage() {
                         id="eventType"
                         value={form.eventType}
                         onChange={set("eventType")}
-                        className={`${FIELD} appearance-none`}
+                        className={\`${FIELD} appearance-none\`}
                       >
                         <option value="">Select one…</option>
                         {EVENT_TYPES.map((t) => (
@@ -192,7 +187,6 @@ export default function ContactPage() {
                       </select>
                     </div>
 
-                    {/* Date + guests row */}
                     <div className="grid gap-6 sm:grid-cols-2">
                       <div>
                         <label
@@ -230,7 +224,6 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    {/* Message */}
                     <div>
                       <label
                         htmlFor="message"
@@ -244,11 +237,10 @@ export default function ContactPage() {
                         value={form.message}
                         onChange={set("message")}
                         placeholder="Anything you'd like D&apos;Podium to know — layout, catering, timing…"
-                        className={`${FIELD} resize-y`}
+                        className={\`${FIELD} resize-y\`}
                       />
                     </div>
 
-                    {/* Status messages */}
                     {state.status === "error" && (
                       <div
                         className="rounded-sm border border-wine text-sm text-wine"
@@ -279,7 +271,6 @@ export default function ContactPage() {
                       </div>
                     )}
 
-                    {/* Submit */}
                     <button
                       type="submit"
                       disabled={state.status === "submitting" || state.status === "sent"}
@@ -329,9 +320,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Side column */}
               <aside className="lg:col-span-2 space-y-6">
-                {/* Call / WhatsApp card */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-xl text-bone">
                     Call or WhatsApp
@@ -341,7 +330,7 @@ export default function ContactPage() {
                   </p>
                   <div className="mt-5 space-y-3">
                     <a
-                      href={`tel:${PHONE_CLEAN}`}
+                      href={\`tel:${PHONE_CLEAN}\`}
                       className="inline-flex items-center justify-center gap-3 rounded-sm border-2 border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -350,7 +339,7 @@ export default function ContactPage() {
                       {PHONE}
                     </a>
                     <a
-                      href={`https://wa.me/${PHONE_CLEAN}`}
+                      href={\`https://wa.me/${PHONE_CLEAN}`}
                       className="inline-flex items-center justify-center gap-3 rounded-sm border border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -363,7 +352,6 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Address card */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
                   <h2 className="font-display text-xl text-bone">
                     Visit us
@@ -381,7 +369,6 @@ export default function ContactPage() {
                   </address>
                 </div>
 
-                {/* Map card — dark, no white frame */}
                 <div className="bg-ink-2 border border-brass-line rounded-sm overflow-hidden">
                   <div className="aspect-[4/3] w-full">
                     <iframe
@@ -397,9 +384,9 @@ export default function ContactPage() {
                   <p className="mt-3 text-xs text-muted text-center">
                     Map: 31b Aromire Ave, Ikeja, Lagos.{" "}
                     <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      href={\`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         "D'Podium International Event Centre, Ikeja"
-                      )}`}
+                      )}\`}
                       className="underline focus:outline-2 focus:outline-brass"
                       target="_blank"
                       rel="noopener noreferrer"
