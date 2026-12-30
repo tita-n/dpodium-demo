@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const PHONE = "+234 806 497 6977";
-const PHONE_CLEAN = "+2348064976977";
+const PHONE_CLEAN = "2348064976977";
 const ADDRESS = "31b Aromire Ave, Ikeja, 101233, Lagos, Nigeria";
 
 export default function Footer() {
@@ -61,7 +61,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-charcoal-700/50 pt-6 md:flex-row">
           <p className="text-xs text-charcoal-400">
             Demo site built by{" "}
-            <Link href="https://vertexstudio.ng" className="text-gold hover:text-gold-light transition-colors" target="_blank" rel="noopener noreferrer">
+            <Link href="https://vertex-liard-three.vercel.app" className="text-gold hover:text-gold-light transition-colors" target="_blank" rel="noopener noreferrer">
               Vertex Studio
             </Link>
           </p>
