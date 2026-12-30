@@ -40,7 +40,7 @@ export default function HallsPage() {
       <Navbar />
       <main id="main-content" className="flex flex-1 flex-col">
         {/* Header */}
-        <section className="bg-ink border-b border-brass-soft py-12 sm:py-16 lg:py-24">
+        <section className="bg-ink border-b border-brass-soft pt-20 sm:pt-24 pb-12 sm:pb-16 lg:pb-24">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.02] text-bone">
               Halls and Spaces
@@ -52,7 +52,7 @@ export default function HallsPage() {
           </div>
         </section>
 
-        {/* Editorial list — no hairline marks, no divide-y */}
+        {/* Editorial list */}
         <section aria-label="Hall and space listings" className="flex-1">
           <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-20">
             <div className="grid gap-0 lg:grid-cols-2">
