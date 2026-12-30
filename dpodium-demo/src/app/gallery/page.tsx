@@ -45,7 +45,7 @@ export default function GalleryPage() {
         </section>
 
         <section aria-label="Photo gallery" className="flex-1">
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-20">
             <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
               {gallery.map((item) => (
                 <div
