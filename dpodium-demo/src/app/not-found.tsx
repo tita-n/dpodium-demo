@@ -12,7 +12,7 @@ export default function NotFound() {
             404
           </h1>
           <p className="mt-4 text-xl leading-relaxed text-charcoal-200">
-            This page isn&apos;t part of D&Podium International Event Centre.
+            This page isn&apos;t part of D&apos;Podium International Event Centre.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link href="/" className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-charcoal-900 shadow-lg shadow-gold/20 transition-all hover:bg-gold-light">
