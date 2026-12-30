@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const DNAME = "D&Podium";
+const DNAME = "D&apos;Podium";
 
 const points = [
   { title: "Easy to find on Aromire Ave", body: `${DNAME} sits on Aromire Avenue in Ikeja, with a clear address of 31b Aromire Ave, Ikeja, 101233.` },
