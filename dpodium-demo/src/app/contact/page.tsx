@@ -37,6 +37,12 @@ function useFormState() {
   return { state, update };
 }
 
+const FIELD = [
+  "w-full rounded-sm border border-brass-line bg-ink px-4 py-3 text-sm text-bone",
+  "placeholder:text-muted-2 transition-colors",
+  "focus:border-brass focus:outline-none focus:shadow-sm",
+].join(" ");
+
 export default function ContactPage() {
   const { state, update } = useFormState();
   const [form, setForm] = useState({
@@ -91,31 +97,28 @@ export default function ContactPage() {
       <Navbar />
       <main id="main-content" className="flex flex-1 flex-col">
         {/* Header */}
-        <section className="bg-obsidian border-b border-gold-soft py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-bright">
-              Contact
-            </p>
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone">
+        <section className="bg-ink border-b border-brass-soft py-12 sm:py-16 lg:py-24">
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-[-0.02] text-bone">
               Contact D&apos;Podium
             </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mt-5 text-lg leading-relaxed text-muted max-w-[48em]">
               Send an enquiry through WhatsApp, call or visit the venue on Aromire Avenue.
             </p>
           </div>
         </section>
 
-        {/* Body: form + info columns */}
+        {/* Body */}
         <section aria-label="Enquiry form and contact details" className="flex-1">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-5">
               {/* Form column */}
               <div className="lg:col-span-3">
-                <div className="rounded-xl border border-gold-line bg-card px-6 py-6 card-inset">
-                  <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-bone">
+                <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
+                  <h2 className="font-display text-2xl sm:text-3xl text-bone">
                     Send an enquiry
                   </h2>
-                  <p className="mt-2 text-sm text-muted">
+                  <p className="mt-2 text-base text-muted">
                     Fill this in and we will open a WhatsApp chat with your message pre-filled.
                     You can then send it to D&apos;Podium directly.
                   </p>
@@ -131,10 +134,10 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="name"
-                          className="mb-1.5 block text-sm font-medium text-gold"
+                          className="mb-1.5 block text-sm font-medium text-brass"
                         >
                           Your name{" "}
-                          <span className="text-muted-dim">(required)</span>
+                          <span className="text-muted-2">(required)</span>
                         </label>
                         <input
                           id="name"
@@ -144,16 +147,16 @@ export default function ContactPage() {
                           value={form.name}
                           onChange={set("name")}
                           placeholder="e.g. Adeola Okonkwo"
-                          className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-muted-dim transition-all focus:border-gold focus:outline-none focus:shadow-sm"
+                          className={FIELD}
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="phone"
-                          className="mb-1.5 block text-sm font-medium text-gold"
+                          className="mb-1.5 block text-sm font-medium text-brass"
                         >
                           Phone{" "}
-                          <span className="text-muted-dim">(required)</span>
+                          <span className="text-muted-2">(required)</span>
                         </label>
                         <input
                           id="phone"
@@ -163,7 +166,7 @@ export default function ContactPage() {
                           value={form.phone}
                           onChange={set("phone")}
                           placeholder="+234 806 497 6977"
-                          className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-muted-dim transition-all focus:border-gold focus:outline-none focus:shadow-sm"
+                          className={FIELD}
                         />
                       </div>
                     </div>
@@ -172,7 +175,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="eventType"
-                        className="mb-1.5 block text-sm font-medium text-gold"
+                        className="mb-1.5 block text-sm font-medium text-brass"
                       >
                         Event type
                       </label>
@@ -180,7 +183,7 @@ export default function ContactPage() {
                         id="eventType"
                         value={form.eventType}
                         onChange={set("eventType")}
-                        className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone transition-all focus:border-gold focus:outline-none focus:shadow-sm appearance-none"
+                        className={`${FIELD} appearance-none`}
                       >
                         <option value="">Select one…</option>
                         {EVENT_TYPES.map((t) => (
@@ -194,7 +197,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="date"
-                          className="mb-1.5 block text-sm font-medium text-gold"
+                          className="mb-1.5 block text-sm font-medium text-brass"
                         >
                           Event date
                         </label>
@@ -203,13 +206,13 @@ export default function ContactPage() {
                           type="date"
                           value={form.date}
                           onChange={set("date")}
-                          className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone transition-all focus:border-gold focus:outline-none focus:shadow-sm"
+                          className={FIELD}
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="guests"
-                          className="mb-1.5 block text-sm font-medium text-gold"
+                          className="mb-1.5 block text-sm font-medium text-brass"
                         >
                           Expected guests
                         </label>
@@ -222,7 +225,7 @@ export default function ContactPage() {
                           value={form.guests}
                           onChange={set("guests")}
                           placeholder="Number of guests"
-                          className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-muted-dim transition-all focus:border-gold focus:outline-none focus:shadow-sm"
+                          className={FIELD}
                         />
                       </div>
                     </div>
@@ -231,7 +234,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="message"
-                        className="mb-1.5 block text-sm font-medium text-gold"
+                        className="mb-1.5 block text-sm font-medium text-brass"
                       >
                         Your message
                       </label>
@@ -241,14 +244,14 @@ export default function ContactPage() {
                         value={form.message}
                         onChange={set("message")}
                         placeholder="Anything you'd like D&apos;Podium to know — layout, catering, timing…"
-                        className="w-full rounded-lg border border-gold-soft bg-obsidian px-4 py-3 text-sm text-bone placeholder:text-muted-dim transition-all focus:border-gold focus:outline-none focus:shadow-sm resize-y"
+                        className={`${FIELD} resize-y`}
                       />
                     </div>
 
                     {/* Status messages */}
                     {state.status === "error" && (
                       <div
-                        className="rounded-lg border border-red-500/40 bg-red-900/20 px-5 py-4 text-sm text-red-200"
+                        className="rounded-sm border border-wine text-sm text-wine"
                         role="alert"
                       >
                         {state.message}
@@ -256,17 +259,17 @@ export default function ContactPage() {
                     )}
                     {state.status === "sent" && (
                       <div
-                        className="rounded-lg border border-green-500/40 bg-green-900/20 px-5 py-4 text-sm text-green-200"
+                        className="rounded-sm border border-brass-line bg-ink-2 px-5 py-4 text-sm text-bone"
                         role="status"
                       >
-                        <p className="font-semibold text-green-100">Enquiry ready ✔</p>
-                        <p className="mt-1 text-green-200/90">{state.message}</p>
-                        <p className="mt-2 text-xs text-green-300/70">
+                        <p className="font-medium text-bone">Enquiry ready</p>
+                        <p className="mt-1 text-muted">{state.message}</p>
+                        <p className="mt-2 text-xs text-muted-2">
                           If WhatsApp did not open, copy this link and paste it into your browser:
                           <br />
                           <a
                             href={state.encodedMsg}
-                            className="mt-1 inline-block text-gold-bright underline focus:outline-2 focus:outline-gold"
+                            className="mt-1 inline-block underline focus:outline-2 focus:outline-brass"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -280,7 +283,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={state.status === "submitting" || state.status === "sent"}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-sm font-semibold text-obsidian shadow-lg shadow-gold/20 transition-all hover:bg-gold-bright hover:shadow-xl hover:shadow-gold/30 focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brass px-6 py-3.5 text-sm font-semibold text-ink shadow-sm shadow-brass/20 transition-colors hover:bg-bone hover:text-wine-2 focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {state.status === "submitting" ? (
                         <>
@@ -326,11 +329,11 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Side column: phone, address, map */}
+              {/* Side column */}
               <aside className="lg:col-span-2 space-y-6">
                 {/* Call / WhatsApp card */}
-                <div className="rounded-xl border border-gold-line bg-card px-6 py-6 card-inset">
-                  <h2 className="font-heading text-xl font-semibold text-bone">
+                <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
+                  <h2 className="font-display text-xl text-bone">
                     Call or WhatsApp
                   </h2>
                   <p className="mt-1 text-sm text-muted">
@@ -339,7 +342,7 @@ export default function ContactPage() {
                   <div className="mt-5 space-y-3">
                     <a
                       href={`tel:${PHONE_CLEAN}`}
-                      className="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-gold/40 bg-gold-muted px-5 py-3.5 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian hover:border-gold hover:shadow-md"
+                      className="inline-flex items-center justify-center gap-3 rounded-sm border-2 border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M22 16.92v3a2 2 0 01-2.18 2 19.11 19.11 0 01-8.63 1.04 19.11 19.11 0 01-6.78-2.74 19.09 19.09 0 01-2.74-6.79A19.11 19.11 0 012.12 7.82 2 2 0 014.11 5.83v-3a2 2 0 012.18-2 19.11 19.11 0 018.63-1.04 19.11 19.11 0 016.78 2.74 19.09 19.09 0 012.74 6.79A19.11 19.11 0 0119.88 16.18 2 2 0 0122 16.92z" />
@@ -348,7 +351,7 @@ export default function ContactPage() {
                     </a>
                     <a
                       href={`https://wa.me/${PHONE_CLEAN}`}
-                      className="inline-flex items-center justify-center gap-3 rounded-xl border border-gold/40 bg-gold-muted px-5 py-3.5 text-sm font-semibold text-gold transition-all hover:bg-gold hover:text-obsidian hover:border-gold hover:shadow-md"
+                      className="inline-flex items-center justify-center gap-3 rounded-sm border border-brass-line bg-ink px-5 py-3.5 text-sm font-semibold text-brass transition-colors hover:bg-brass hover:border-brass hover:text-ink focus-visible:outline-2 focus-visible:outline-brass focus-visible:outline-offset-2"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -361,15 +364,15 @@ export default function ContactPage() {
                 </div>
 
                 {/* Address card */}
-                <div className="rounded-xl border border-gold-line bg-card px-6 py-6 card-inset">
-                  <h2 className="font-heading text-xl font-semibold text-bone">
+                <div className="bg-ink-2 border border-brass-line rounded-sm p-6 sm:p-8">
+                  <h2 className="font-display text-xl text-bone">
                     Visit us
                   </h2>
                   <p className="mt-1 text-sm text-muted">
                     Open 24 hours. Easy to find on Aromire Avenue.
                   </p>
                   <address
-                    className="mt-4 not-italic text-sm text-bone"
+                    className="mt-4 not-italic text-base text-bone"
                     style={{ fontStyle: "normal" }}
                   >
                     {ADDRESS}
@@ -379,7 +382,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* Map card — dark, no white frame */}
-                <div className="rounded-xl border border-gold-line bg-card overflow-hidden">
+                <div className="bg-ink-2 border border-brass-line rounded-sm overflow-hidden">
                   <div className="aspect-[4/3] w-full">
                     <iframe
                       title="D&apos;Podium International Event Centre location on Google Maps"
@@ -388,7 +391,7 @@ export default function ContactPage() {
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      style={{ minHeight: "280px", background: "#0D0D0F" }}
+                      style={{ minHeight: "280px", background: "#14100F" }}
                     />
                   </div>
                   <p className="mt-3 text-xs text-muted text-center">
@@ -397,7 +400,7 @@ export default function ContactPage() {
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                         "D'Podium International Event Centre, Ikeja"
                       )}`}
-                      className="text-gold underline focus:outline-2 focus:outline-gold"
+                      className="underline focus:outline-2 focus:outline-brass"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
