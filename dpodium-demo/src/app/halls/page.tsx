@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const DNAME = "D&apos;Podium";
+
 const spaces = [
   {
     name: "Main Event Hall",
@@ -52,9 +54,9 @@ export default function HallsPage() {
 
         {/* Editorial list */}
         <section aria-label="Hall and space listings" className="flex-1">
-          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-6 lg:px-8 pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 lg:pb-20">
             <div className="grid gap-0 divide-y divide-ink-line lg:grid-cols-2">
-              {spaces.map((space) => (
+              {spaces.map((space, i) => (
                 <div
                   key={space.name}
                   className="group relative flex gap-6 py-8 first:pt-0 last:pb-0"
