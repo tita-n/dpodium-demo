@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const PHONE = "+234 806 497 6977";
-const PHONE_CLEAN = "+2348064976977";
+const PHONE_CLEAN = "2348064976977";
 
 const navLinks = [
   { label: "Halls & Spaces", href: "/halls" },
