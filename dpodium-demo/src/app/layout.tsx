@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Instrument_Serif, Work_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
-const lora = Lora({
-  variable: "--font-lora",
+const workSans = Work_Sans({
+  variable: "--font-work-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -76,7 +77,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0D0D0F",
+  themeColor: "#14100F",
   colorScheme: "light",
 };
 
@@ -89,7 +90,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${inter.variable} ${lora.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${workSans.variable} h-full antialiased`}
     >
       <head>
         <link
@@ -98,14 +99,14 @@ export default function RootLayout({
           type="image/svg+xml"
           sizes="any"
         />
-        <meta name="theme-color" content="#0D0D0F" />
+        <meta name="theme-color" content="#14100F" />
       </head>
       <body
-        className={`${inter.variable} ${lora.variable} min-h-full flex flex-col bg-obsidian text-bone font-body antialiased`}
+        className="min-h-full flex flex-col bg-ink text-bone font-body antialiased"
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-obsidian focus:text-bone focus:rounded focus:border border-gold/30"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:p-4 focus:bg-ink-2 focus:text-bone focus:rounded"
         >
           Skip to main content
         </a>
